@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   Download as DownloadIcon,
@@ -56,6 +56,8 @@ const APPIMAGE_COMMAND = "chmod +x fyclip_<version>_<arch>.AppImage"
 const CLONE_COMMAND = `git clone ${siteConfig.links.github}.git`
 const BUILD_COMMAND = "go mod download && make build"
 
+const emptySubscribe = () => () => {}
+
 function detectPlatform(): string | null {
   if (typeof navigator === "undefined") return null
   const ua = navigator.userAgent.toLowerCase()
@@ -110,12 +112,15 @@ export function Download() {
   const [releases, setReleases] = useState<GitHubRelease[]>([])
   const [selectedTag, setSelectedTag] = useState<string>("")
   const [loading, setLoading] = useState(true)
-  const [recommended, setRecommended] = useState<string | null>(null)
+  const recommended = useSyncExternalStore(
+    emptySubscribe,
+    detectPlatform,
+    () => null
+  )
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
   const [notesOpen, setNotesOpen] = useState(false)
 
   useEffect(() => {
-    setRecommended(detectPlatform())
     let alive = true
     getAllReleases()
       .then((all) => {
