@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // Allow the sandbox preview proxy host to load dev resources (HMR)
+  allowedDevOrigins: ["*.e2b.app"],
   images: {
     remotePatterns: [
       {
