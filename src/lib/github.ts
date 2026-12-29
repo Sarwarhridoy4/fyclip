@@ -93,14 +93,32 @@ export function formatFileSize(bytes: number): string {
 
 export function getPlatformFromAsset(assetName: string): string {
   const name = assetName.toLowerCase()
-  if (name.includes("linux") || name.includes("amd64") || name.includes("x86_64")) {
-    return "Linux"
-  }
-  if (name.includes("windows") || name.includes("win")) {
+  // Order matters: check explicit platform tokens before architecture tokens
+  // (e.g. a Windows amd64 asset must not be classified as Linux).
+  if (
+    name.includes("windows") ||
+    name.includes("win64") ||
+    name.endsWith(".exe") ||
+    name.includes(".msi")
+  ) {
     return "Windows"
   }
-  if (name.includes("macos") || name.includes("darwin") || name.includes("apple")) {
+  if (
+    name.includes("macos") ||
+    name.includes("darwin") ||
+    name.includes("apple") ||
+    name.endsWith(".dmg")
+  ) {
     return "macOS"
+  }
+  if (
+    name.includes("linux") ||
+    name.endsWith(".deb") ||
+    name.endsWith(".rpm") ||
+    name.endsWith(".appimage") ||
+    name.endsWith(".tar.gz")
+  ) {
+    return "Linux"
   }
   return "Other"
 }

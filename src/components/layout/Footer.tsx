@@ -1,140 +1,174 @@
 import Link from "next/link"
 import Image from "next/image"
+import { ArrowUpRight, CircleDot, Download, Bug, Sparkles } from "lucide-react"
 import { Container } from "@/components/ui/container"
+import { GithubIcon } from "@/components/ui/github-icon"
+import { siteConfig } from "@/lib/constants"
 
-const navigation = {
-  product: [
-    { name: "Features", href: "#features" },
-    { name: "Screenshots", href: "#screenshots" },
-    { name: "Download", href: "#download" },
-    { name: "FAQ", href: "#faq" },
-  ],
-  resources: [
-    { name: "Documentation", href: "#" },
-    { name: "GitHub", href: "https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager" },
-    { name: "Discord", href: "#" },
-    { name: "Blog", href: "#" },
-  ],
-  legal: [
-    { name: "Privacy Policy", href: "#" },
-    { name: "Terms of Service", href: "#" },
-    { name: "License", href: "#" },
-  ],
-}
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { name: "Highlighted features", href: "#features" },
+      { name: "How it works", href: "#how-it-works" },
+      { name: "Screenshots", href: "#screenshots" },
+      { name: "Download", href: "#download" },
+      { name: "FAQ", href: "#faq" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { name: "GitHub repository", href: siteConfig.links.github, external: true },
+      {
+        name: "All releases",
+        href: `${siteConfig.links.github}/releases`,
+        external: true,
+      },
+      { name: "Report an issue", href: `${siteConfig.links.github}/issues`, external: true },
+      { name: "Snap Store", href: "https://snapcraft.io/fyclip", external: true },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      { name: "Sarwar Hridoy", href: "https://github.com/Sarwarhridoy4", external: true },
+      {
+        name: "Contribute",
+        href: `${siteConfig.links.github}/issues`,
+        external: true,
+      },
+      {
+        name: "Request a feature",
+        href: `${siteConfig.links.github}/issues/new`,
+        external: true,
+      },
+    ],
+  },
+]
 
 export function Footer() {
   return (
-    <footer className="neo-bg border-t border-(--neo-shadow-dark)">
+    <footer className="border-t border-border bg-muted/30">
       <Container>
-        <div className="py-12 lg:py-16">
-          <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-            {/* Brand */}
-            <div className="space-y-4">
-              <Link href="/" className="flex items-center gap-2">
-                <Image src="/images/icon.png" alt="FyClip" width={40} height={40} className="w-10 h-10" />
-                <span className="text-xl font-bold neo-text">FyClip</span>
-              </Link>
-              <p className="text-sm neo-text-muted max-w-xs">
-                Your clipboard, supercharged. The most advanced clipboard manager for
-                Linux, Windows, and macOS.
-              </p>
-              <div className="flex space-x-4">
-                <a
-                  href="https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="neo-icon-btn"
-                  aria-label="GitHub"
-                >
-                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                  </svg>
-                </a>
-                <a
-                  href="#"
-                  className="neo-icon-btn"
-                  aria-label="Discord"
-                >
-                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-                  </svg>
-                </a>
-              </div>
+        <div className="grid gap-12 py-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-16">
+          {/* Brand */}
+          <div className="max-w-sm">
+            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="FyClip — home">
+              <Image
+                src="/images/icon.png"
+                alt=""
+                width={36}
+                height={36}
+                className="size-9 rounded-[10px] shadow-md shadow-violet-600/20"
+              />
+              <span className="text-lg font-extrabold tracking-tight">
+                Fy<span className="text-gradient">Clip</span>
+              </span>
+            </Link>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Your clipboard, supercharged. The advanced open-source clipboard
+              manager for Linux, Windows and macOS.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="relative flex size-2">
+                  <span className="absolute h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative size-2 rounded-full bg-emerald-500" />
+                </span>
+                Free &amp; open-source
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+                <CircleDot className="size-3.5 text-primary" />
+                MIT licensed
+              </span>
             </div>
-
-            {/* Navigation Links */}
-            <div className="mt-12 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
-              <div className="md:grid md:grid-cols-2 md:gap-8">
-                <div>
-                  <h3 className="text-sm font-semibold neo-text">Product</h3>
-                  <ul role="list" className="mt-4 space-y-3">
-                    {navigation.product.map((item) => (
-                      <li key={item.name}>
-                        <a
-                          href={item.href}
-                          className="text-sm neo-text-muted hover:text-(--neo-primary) transition-colors"
-                        >
-                          {item.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-12 md:mt-0">
-                  <h3 className="text-sm font-semibold neo-text">Resources</h3>
-                  <ul role="list" className="mt-4 space-y-3">
-                    {navigation.resources.map((item) => (
-                      <li key={item.name}>
-                        <a
-                          href={item.href}
-                          className="text-sm neo-text-muted hover:text-(--neo-primary) transition-colors"
-                        >
-                          {item.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="md:grid md:grid-cols-2 md:gap-8">
-                <div>
-                  <h3 className="text-sm font-semibold neo-text">Legal</h3>
-                  <ul role="list" className="mt-4 space-y-3">
-                    {navigation.legal.map((item) => (
-                      <li key={item.name}>
-                        <a
-                          href={item.href}
-                          className="text-sm neo-text-muted hover:text-(--neo-primary) transition-colors"
-                        >
-                          {item.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+            <div className="mt-6 flex gap-2">
+              <a
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="FyClip on GitHub"
+                className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
+              >
+                <GithubIcon className="size-5" />
+              </a>
+              <a
+                href={`${siteConfig.links.github}/releases`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="FyClip releases"
+                className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
+              >
+                <Download className="size-5" />
+              </a>
+              <a
+                href={`${siteConfig.links.github}/issues`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Report an issue"
+                className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
+              >
+                <Bug className="size-5" />
+              </a>
+              <a
+                href="#features"
+                aria-label="Highlighted features"
+                className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
+              >
+                <Sparkles className="size-5" />
+              </a>
             </div>
           </div>
 
-          {/* Bottom Section */}
-          <div className="mt-12 border-t border-(--neo-shadow-dark) pt-8">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-              <p className="text-sm neo-text-muted">
-                &copy; {new Date().getFullYear()} FyClip. All rights reserved.
-              </p>
-              <p className="text-sm neo-text-muted mt-4 md:mt-0">
-                Made with ❤️ by{" "}
-                <a
-                  href="https://github.com/Sarwarhridoy4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-(--neo-primary) hover:underline"
-                >
-                  Sarwar Hridoy
-                </a>
-              </p>
-            </div>
-          </div>
+          {/* Link columns */}
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h3 className="text-sm font-bold tracking-wide uppercase">{col.title}</h3>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={link.name}>
+                    {"external" in link && link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        {link.name}
+                        <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        {link.name}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        {/* Bottom bar */}
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} FyClip. Released under the MIT License.
+          </p>
+          <p>
+            Made with care by{" "}
+            <a
+              href="https://github.com/Sarwarhridoy4"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
+            >
+              Sarwar Hridoy
+            </a>
+          </p>
         </div>
       </Container>
     </footer>

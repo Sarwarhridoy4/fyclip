@@ -1,15 +1,19 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-poppins);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-poppins);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,90 +53,67 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.985 0.002 247);
+  --foreground: oklch(0.21 0.02 265);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.21 0.02 265);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.21 0.02 265);
+  --primary: oklch(0.511 0.262 276.966);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.967 0.003 264);
+  --secondary-foreground: oklch(0.278 0.03 265);
+  --muted: oklch(0.967 0.003 264);
+  --muted-foreground: oklch(0.551 0.023 264);
+  --accent: oklch(0.967 0.003 264);
+  --accent-foreground: oklch(0.278 0.03 265);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --border: oklch(0.922 0.004 264);
+  --input: oklch(0.922 0.004 264);
+  --ring: oklch(0.511 0.262 276.966);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.985 0.002 247);
+  --sidebar-foreground: oklch(0.21 0.02 265);
+  --sidebar-primary: oklch(0.511 0.262 276.966);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-
-  /* Neomorphism Colors - Light Mode */
-  --neo-bg: #e0e5ec;
-  --neo-shadow-light: #ffffff;
-  --neo-shadow-dark: #a3b1c6;
-  --neo-text: #2d3748;
-  --neo-text-muted: #718096;
-  --neo-primary: #3b82f6;
-  --neo-primary-dark: #2563eb;
+  --sidebar-accent: oklch(0.967 0.003 264);
+  --sidebar-accent-foreground: oklch(0.278 0.03 265);
+  --sidebar-border: oklch(0.922 0.004 264);
+  --sidebar-ring: oklch(0.511 0.262 276.966);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.16 0.02 275);
+  --foreground: oklch(0.962 0.003 264);
+  --card: oklch(0.205 0.022 275);
+  --card-foreground: oklch(0.962 0.003 264);
+  --popover: oklch(0.205 0.022 275);
+  --popover-foreground: oklch(0.962 0.003 264);
+  --primary: oklch(0.62 0.23 277);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.255 0.022 275);
+  --secondary-foreground: oklch(0.962 0.003 264);
+  --muted: oklch(0.255 0.022 275);
+  --muted-foreground: oklch(0.72 0.018 264);
+  --accent: oklch(0.255 0.022 275);
+  --accent-foreground: oklch(0.962 0.003 264);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.62 0.23 277);
+  --sidebar: oklch(0.205 0.022 275);
+  --sidebar-foreground: oklch(0.962 0.003 264);
+  --sidebar-primary: oklch(0.62 0.23 277);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-
-  /* Neomorphism Colors - Dark Mode */
-  --neo-bg: #1a202c;
-  --neo-shadow-light: #2d3748;
-  --neo-shadow-dark: #0d1117;
-  --neo-text: #e2e8f0;
-  --neo-text-muted: #a0aec0;
-  --neo-primary: #60a5fa;
-  --neo-primary-dark: #3b82f6;
+  --sidebar-accent: oklch(0.255 0.022 275);
+  --sidebar-accent-foreground: oklch(0.962 0.003 264);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.62 0.23 277);
 }
 
 @layer base {
@@ -140,211 +121,89 @@
     @apply border-border outline-ring/50;
   }
 
-  body {
-    @apply bg-background text-foreground;
-  }
-
   html {
-    @apply font-sans;
-  }
-}
-
-/* Neomorphism Utility Classes */
-@layer utilities {
-
-  /* Raised/Convex Effect */
-  .neo-raised {
-    background: var(--neo-bg);
-    box-shadow:
-      8px 8px 16px var(--neo-shadow-dark),
-      -8px -8px 16px var(--neo-shadow-light);
-    border-radius: 16px;
+    @apply font-sans scroll-smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Pressed/Concave Effect */
-  .neo-pressed {
-    background: var(--neo-bg);
-    box-shadow:
-      inset 8px 8px 16px var(--neo-shadow-dark),
-      inset -8px -8px 16px var(--neo-shadow-light);
-    border-radius: 16px;
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
   }
 
-  /* Flat Effect */
-  .neo-flat {
-    background: var(--neo-bg);
-    box-shadow:
-      4px 4px 8px var(--neo-shadow-dark),
-      -4px -4px 8px var(--neo-shadow-light);
-    border-radius: 12px;
-  }
-
-  /* Button Neomorphism */
-  .neo-btn {
-    background: var(--neo-bg);
-    box-shadow:
-      6px 6px 12px var(--neo-shadow-dark),
-      -6px -6px 12px var(--neo-shadow-light);
-    border-radius: 12px;
-    transition: all 0.2s ease;
-  }
-
-  .neo-btn:hover {
-    box-shadow:
-      4px 4px 8px var(--neo-shadow-dark),
-      -4px -4px 8px var(--neo-shadow-light);
-  }
-
-  .neo-btn:active {
-    box-shadow:
-      inset 4px 4px 8px var(--neo-shadow-dark),
-      inset -4px -4px 8px var(--neo-shadow-light);
-  }
-
-  /* Primary Button */
-  .neo-btn-primary {
-    background: var(--neo-primary);
+  ::selection {
+    background: oklch(0.511 0.262 276.966);
     color: white;
-    box-shadow:
-      6px 6px 12px var(--neo-shadow-dark),
-      -6px -6px 12px var(--neo-shadow-light);
-    border-radius: 12px;
-    transition: all 0.2s ease;
   }
 
-  .neo-btn-primary:hover {
-    background: var(--neo-primary-dark);
-    box-shadow:
-      4px 4px 8px var(--neo-shadow-dark),
-      -4px -4px 8px var(--neo-shadow-light);
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--foreground) 22%, transparent);
+    border-radius: 999px;
+    border: 2px solid var(--background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--foreground) 38%, transparent);
   }
 
-  .neo-btn-primary:active {
-    box-shadow:
-      inset 4px 4px 8px rgba(0, 0, 0, 0.2),
-      inset -4px -4px 8px rgba(255, 255, 255, 0.1);
-  }
-
-  /* Card Neomorphism */
-  .neo-card {
-    background: var(--neo-bg);
-    box-shadow:
-      8px 8px 16px var(--neo-shadow-dark),
-      -8px -8px 16px var(--neo-shadow-light);
-    border-radius: 20px;
-    padding: 1.5rem;
-  }
-
-  /* Input Neomorphism */
-  .neo-input {
-    background: var(--neo-bg);
-    box-shadow:
-      inset 4px 4px 8px var(--neo-shadow-dark),
-      inset -4px -4px 8px var(--neo-shadow-light);
-    border-radius: 12px;
-    border: none;
-    padding: 0.75rem 1rem;
-    color: var(--neo-text);
-  }
-
-  .neo-input:focus {
-    outline: none;
-    box-shadow:
-      inset 4px 4px 8px var(--neo-shadow-dark),
-      inset -4px -4px 8px var(--neo-shadow-light),
-      0 0 0 2px var(--neo-primary);
-  }
-
-  /* Text Colors */
-  .neo-text {
-    color: var(--neo-text);
-  }
-
-  .neo-text-muted {
-    color: var(--neo-text-muted);
-  }
-
-  /* Background */
-  .neo-bg {
-    background: var(--neo-bg);
-  }
-
-  /* Icon Button */
-  .neo-icon-btn {
-    background: var(--neo-bg);
-    box-shadow:
-      4px 4px 8px var(--neo-shadow-dark),
-      -4px -4px 8px var(--neo-shadow-light);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-  }
-
-  .neo-icon-btn:hover {
-    box-shadow:
-      2px 2px 4px var(--neo-shadow-dark),
-      -2px -2px 4px var(--neo-shadow-light);
-  }
-
-  .neo-icon-btn:active {
-    box-shadow:
-      inset 2px 2px 4px var(--neo-shadow-dark),
-      inset -2px -2px 4px var(--neo-shadow-light);
-  }
-
-  /* Badge Neomorphism */
-  .neo-badge {
-    background: var(--neo-bg);
-    box-shadow:
-      2px 2px 4px var(--neo-shadow-dark),
-      -2px -2px 4px var(--neo-shadow-light);
-    border-radius: 20px;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-
-  /* Divider */
-  .neo-divider {
-    height: 2px;
-    background: linear-gradient(to right,
-        var(--neo-shadow-dark),
-        var(--neo-shadow-light));
-    border-radius: 1px;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Smooth transitions for theme switching */
-* {
-  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
-}
+@layer utilities {
+  /* Brand gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent;
+  }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
+  /* Subtle dotted/grid backdrop used behind hero & CTA */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--neo-bg);
-  border-radius: 5px;
-}
+  .mask-fade-y {
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 72%, transparent);
+  }
 
-::-webkit-scrollbar-thumb {
-  background: var(--neo-shadow-dark);
-  border-radius: 5px;
-}
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--neo-text-muted);
-}
+  /* Card hover glow border effect */
+  .card-glow {
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .card-glow:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px -18px color-mix(in oklch, var(--primary) 38%, transparent);
+    border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+  }
 
-/* Selection color */
-::selection {
-  background: var(--neo-primary);
-  color: white;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
