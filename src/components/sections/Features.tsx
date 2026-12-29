@@ -4,33 +4,31 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   History,
-  Search,
-  Pin,
-  Star,
+  Tags,
   Image as ImageIcon,
-  Code2,
-  File,
   FileText,
-  FolderOpen,
-  Tag,
+  Search,
+  CaseSensitive,
+  Calendar,
+  Clock,
+  Pin,
+  PinOff,
+  NotebookPen,
   Layers,
+  Copy,
+  SquareCheckBig,
+  Undo2,
+  FileDown,
   Lock,
+  KeyRound,
   HardDrive,
   ShieldCheck,
-  EyeOff,
-  Power,
+  Command,
   Pause,
   PanelBottom,
-  RefreshCw,
-  Zap,
-  Loader2,
-  Hash,
-  Cpu,
-  Sparkles,
+  Settings,
   SearchX,
-  Clock,
-  ShieldCheck as ShieldCheckIcon,
-  FileCode2,
+  FolderOpen,
   type LucideIcon,
 } from "lucide-react"
 import { Container } from "@/components/ui/container"
@@ -39,222 +37,195 @@ import { cn } from "@/lib/utils"
 
 const iconMap: Record<string, LucideIcon> = {
   history: History,
-  search: Search,
-  pin: Pin,
-  star: Star,
+  tags: Tags,
   image: ImageIcon,
-  code: Code2,
-  file: File,
-  markdown: FileText,
-  folder: FolderOpen,
-  tag: Tag,
   "file-text": FileText,
+  search: Search,
+  "case-sensitive": CaseSensitive,
+  calendar: Calendar,
+  clock: Clock,
+  pin: Pin,
+  "pin-off": PinOff,
+  notebook: NotebookPen,
   layers: Layers,
+  copy: Copy,
+  "bulk-check": SquareCheckBig,
+  undo: Undo2,
+  export: FileDown,
   lock: Lock,
+  key: KeyRound,
   "hard-drive": HardDrive,
   shield: ShieldCheck,
-  "eye-off": EyeOff,
-  power: Power,
+  command: Command,
   pause: Pause,
-  "minimize-2": PanelBottom,
-  "refresh-cw": RefreshCw,
-  zap: Zap,
-  loader: Loader2,
-  hash: Hash,
-  cpu: Cpu,
+  tray: PanelBottom,
+  settings: Settings,
 }
 
-const categoryStyles: Record<string, { gradient: string; chip: string; blurb: string }> = {
-  Core: {
-    gradient: "from-indigo-500 to-violet-600",
-    chip: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
-    blurb: "The everyday essentials",
-  },
-  Content: {
-    gradient: "from-cyan-500 to-sky-600",
-    chip: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
-    blurb: "Every kind of copy, handled",
-  },
-  Organization: {
-    gradient: "from-amber-500 to-orange-600",
-    chip: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-    blurb: "Keep everything tidy",
-  },
-  Security: {
-    gradient: "from-emerald-500 to-teal-600",
-    chip: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-    blurb: "Private, local, protected",
-  },
-  System: {
-    gradient: "from-fuchsia-500 to-pink-600",
-    chip: "bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
-    blurb: "Fits right into your workflow",
-  },
-  Performance: {
-    gradient: "from-blue-500 to-indigo-600",
-    chip: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-    blurb: "Fast, light, invisible",
-  },
+const categoryBlurb: Record<string, string> = {
+  Capture: "What FyClip records, automatically",
+  Search: "Finding anything you've copied",
+  Organize: "Pinning, snippets and limits",
+  Actions: "Copy, bulk edit, undo, export",
+  Security: "Encrypted at rest, verified updates",
+  System: "Tray, Quick Panel, settings, themes",
 }
 
 const totalFeatures = features.reduce((n, c) => n + c.items.length, 0)
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3.5 py-1.5 text-xs font-bold tracking-wide text-primary uppercase">
-      <Sparkles className="size-3.5" />
-      {children}
-    </span>
-  )
-}
+/* ---------- Highlight visuals (flat, modelled on the app's own UI) ---------- */
 
-/** Mini visual: a growing timeline of clips */
-function HistoryVisual() {
-  const rows = [
-    { label: "“final-report.pdf” copied", time: "now" },
-    { label: "Screenshot_42.png", time: "1m" },
-    { label: "const api = await fetch(…)", time: "4m" },
-    { label: "https://…/design-system", time: "9m" },
-  ]
-  return (
-    <div className="relative mt-6 space-y-2" aria-hidden="true">
-      <div className="absolute top-2 bottom-2 left-[7px] w-px bg-gradient-to-b from-indigo-400/60 via-violet-400/40 to-transparent" />
-      {rows.map((r, i) => (
-        <motion.div
-          key={r.label}
-          initial={{ opacity: 0, x: -12 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.15 + i * 0.12, duration: 0.35 }}
-          className="relative flex items-center gap-3 pl-0.5"
-        >
-          <span
-            className={cn(
-              "z-10 size-3.5 rounded-full border-2 border-background",
-              i === 0 ? "bg-indigo-500 shadow-[0_0_0_4px_rgba(99,102,241,0.2)]" : "bg-muted-foreground/40"
-            )}
-          />
-          <span className="flex-1 truncate rounded-lg border border-border/70 bg-background/70 px-3 py-2 font-mono text-xs text-muted-foreground">
-            {r.label}
-          </span>
-          <span className="text-[11px] font-medium text-muted-foreground/70">{r.time}</span>
-        </motion.div>
-      ))}
-    </div>
-  )
-}
-
-/** Mini visual: search with highlighted match */
 function SearchVisual() {
   return (
-    <div className="mt-6 space-y-2" aria-hidden="true">
-      <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-muted-foreground shadow-inner">
-        <Search className="size-4" />
-        design
-        <span className="ml-auto rounded-md bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-primary">
-          ⌘K
+    <div className="mt-5" aria-hidden="true">
+      <div className="flex items-center gap-2.5 rounded-md border border-border bg-app-field px-3 py-2">
+        <span className="w-16 shrink-0 text-xs text-muted-foreground italic">
+          6 results
+        </span>
+        <span className="flex-1 truncate text-sm text-foreground">
+          Search clipboard history...(Ctrl+F)
+        </span>
+        <span className="rounded bg-primary px-1.5 py-0.5 text-xs font-bold text-primary-foreground">
+          Aa
         </span>
       </div>
-      <div className="rounded-xl border border-primary/30 bg-primary/[0.04] px-3.5 py-2.5 text-sm ring-1 ring-primary/15">
-        <span className="font-medium">color token — </span>
-        <mark className="rounded bg-amber-400/40 px-0.5 font-semibold text-inherit dark:bg-amber-400/30">
-          design
-        </mark>
-        <span className="text-muted-foreground"> / primary-600</span>
+      <div className="mt-2.5 flex flex-wrap gap-1.5">
+        {["Case-insensitive (default)", "Case-sensitive", "Regex", "Fuzzy"].map(
+          (mode, i) => (
+            <span
+              key={mode}
+              className={cn(
+                "rounded border px-2 py-1 text-[11px] font-medium",
+                i === 0
+                  ? "border-primary/60 bg-selected text-foreground"
+                  : "border-border text-muted-foreground"
+              )}
+            >
+              {mode}
+            </span>
+          )
+        )}
       </div>
-      <p className="px-1 text-xs text-muted-foreground">1,284 clips searched — best match first</p>
+      <p className="mt-2.5 text-xs text-muted-foreground">
+        Debounced as you type — invalid regexes show an inline error instead of
+        a silent empty list.
+      </p>
     </div>
   )
 }
 
-/** Mini visual: protected sensitive clip */
-function PrivacyVisual() {
+function OrganizeVisual() {
   return (
-    <div className="relative mt-6 overflow-hidden rounded-xl border border-border bg-background p-3.5" aria-hidden="true">
-      <p className="font-mono text-xs text-muted-foreground blur-[5px] select-none">
-        api_key: sk-••••••••••••••••4f2a
-      </p>
-      <p className="mt-1.5 font-mono text-xs text-muted-foreground blur-[5px] select-none">
-        password: ••••••••••••
-      </p>
-      <div className="mt-3 flex items-center gap-2 border-t border-border pt-3">
-        <ShieldCheckIcon className="size-4 text-emerald-500" />
-        <p className="text-xs font-medium">Detected &amp; hidden automatically</p>
-        <EyeOff className="ml-auto size-4 text-muted-foreground" />
+    <div className="mt-5 space-y-2" aria-hidden="true">
+      <div className="rounded-md border border-border bg-background px-3 py-2.5">
+        <p className="flex items-center gap-1.5 text-sm font-medium">
+          <Pin className="size-3.5 fill-current" />
+          <span className="truncate">Email signature snippet — sig</span>
+        </p>
+        <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+          Best regards, {"{{clipboard}}"} {"{{date}}"}
+        </p>
+      </div>
+      <div className="rounded-md border border-border bg-background px-3 py-2.5">
+        <p className="truncate text-sm font-medium">Pinned clips stay on top</p>
+        <p className="mt-0.5 text-xs text-muted-foreground italic">
+          Text · pinned · Pinned Only toggle in the toolbar
+        </p>
       </div>
     </div>
   )
 }
 
-/** Mini visual: content-type chips */
-function ContentVisual() {
-  const chips: { icon: LucideIcon; label: string; cls: string }[] = [
-    { icon: FileText, label: "Text", cls: "bg-indigo-500/10 text-indigo-500" },
-    { icon: Code2, label: "Code", cls: "bg-cyan-500/10 text-cyan-500" },
-    { icon: ImageIcon, label: "Images", cls: "bg-amber-500/10 text-amber-500" },
-    { icon: File, label: "Files", cls: "bg-emerald-500/10 text-emerald-500" },
-    { icon: FileCode2, label: "HTML", cls: "bg-orange-500/10 text-orange-500" },
-    { icon: Hash, label: "Markdown", cls: "bg-violet-500/10 text-violet-500" },
+function StorageVisual() {
+  const files = [
+    { name: "config.json", note: "theme, pause duration, history limit…" },
+    { name: "clipboard_history.json", note: "encrypted (AES-256-GCM)" },
+    { name: "encryption.key (+ .salt)", note: "PBKDF2 · 100,000 iterations" },
   ]
   return (
-    <div className="mt-6 flex flex-wrap gap-2" aria-hidden="true">
-      {chips.map(({ icon: Icon, label, cls }) => (
-        <span
-          key={label}
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold",
-            cls
-          )}
-        >
-          <Icon className="size-3.5" />
-          {label}
-        </span>
-      ))}
+    <div className="mt-5 rounded-md border border-border bg-background p-3" aria-hidden="true">
+      <p className="font-mono text-xs font-semibold">~/.fyclip/</p>
+      <ul className="mt-2 space-y-1.5">
+        {files.map((f) => (
+          <li key={f.name} className="flex flex-wrap items-baseline gap-x-2 font-mono text-xs">
+            <span>{f.name}</span>
+            <span className="text-muted-foreground">— {f.note}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2.5 text-xs text-muted-foreground">
+        On Windows the same files live in %USERPROFILE%\.fyclip.
+      </p>
     </div>
   )
 }
 
-const bento: {
+function QuickPanelVisual() {
+  const keys = [
+    ["Ctrl", "Shift", "V"],
+    ["F1"],
+  ]
+  return (
+    <div className="mt-5" aria-hidden="true">
+      <div className="flex flex-wrap items-center gap-2">
+        {keys.map((combo, i) => (
+          <span key={i} className="inline-flex items-center gap-1">
+            {combo.map((k) => (
+              <kbd
+                key={k}
+                className="rounded border border-border bg-muted px-2 py-1 font-mono text-xs font-semibold shadow-[0_2px_0_var(--border)]"
+              >
+                {k}
+              </kbd>
+            ))}
+          </span>
+        ))}
+        <span className="text-sm text-muted-foreground">or Quick Paste from the tray</span>
+      </div>
+      <p className="mt-2.5 text-xs text-muted-foreground">
+        Opens the Quick Panel from any app. On pure-Wayland sessions the global
+        hotkey may be unavailable — F1 and the tray still work.
+      </p>
+    </div>
+  )
+}
+
+const highlights: {
   icon: LucideIcon
-  gradient: string
   title: string
   description: string
   visual: React.ComponentType
   wide?: boolean
 }[] = [
   {
-    icon: History,
-    gradient: "from-indigo-500 to-violet-600",
-    title: "Unlimited history — you never lose a copy",
-    description:
-      "Everything you copy is saved in a beautiful, searchable timeline. Close the app, reboot, come back weeks later — it's all still there.",
-    visual: HistoryVisual,
-    wide: true,
-  },
-  {
     icon: Search,
-    gradient: "from-cyan-500 to-sky-600",
-    title: "Smart search that finds it instantly",
+    title: "Search the way the app actually searches",
     description:
-      "Type a few letters and jump straight to that snippet, link or screenshot — matched across text, code, tags and previews.",
+      "Debounced filtering with a live result count, four modes behind the Aa popover (case-insensitive by default), and date sort/filter — built for hundreds of clips, not dozens.",
     visual: SearchVisual,
     wide: true,
   },
   {
-    icon: ShieldCheck,
-    gradient: "from-emerald-500 to-teal-600",
-    title: "Private by default",
+    icon: Pin,
+    title: "Pin, categorise, snippet",
     description:
-      "Your history lives on your device — never on a server. Passwords and keys are detected and hidden automatically.",
-    visual: PrivacyVisual,
+      "Pin what matters, auto-categorised rows (Links / Code / Contacts / Images / Files / Text), and a snippets editor with variables like {{date}}, {{time}} and {{clipboard}}.",
+    visual: OrganizeVisual,
+    wide: true,
   },
   {
-    icon: Layers,
-    gradient: "from-fuchsia-500 to-pink-600",
-    title: "Made for every kind of content",
+    icon: Lock,
+    title: "Encrypted local storage",
     description:
-      "Plain text, rich HTML, code, images, files and Markdown — FyClip preserves exactly what you copied, formatting included.",
-    visual: ContentVisual,
+      "History is gzip-compressed then encrypted with AES-256-GCM under a ~/.fyclip folder. Keys are derived with PBKDF2 (100,000 iterations), and backups are password-protected with per-backup salting.",
+    visual: StorageVisual,
+  },
+  {
+    icon: Command,
+    title: "Quick Panel, everywhere",
+    description:
+      "Jump back to any clip without leaving your current app: Ctrl+Shift+V globally, F1 while FyClip is focused, or Quick Paste from the system tray.",
+    visual: QuickPanelVisual,
   },
 ]
 
@@ -305,56 +276,49 @@ export function Features() {
   const isFiltering = activeCategory !== "All" || query.trim() !== ""
 
   return (
-    <section id="features" className="relative scroll-mt-20 py-20 lg:py-28">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-violet-500/[0.04] to-transparent"
-        aria-hidden="true"
-      />
+    <section id="features" className="scroll-mt-20 py-20 lg:py-24">
       <Container>
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.4 }}
           viewport={{ once: true, margin: "-80px" }}
-          className="mx-auto max-w-3xl text-center"
+          className="max-w-3xl"
         >
-          <Eyebrow>Highlighted features</Eyebrow>
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-            One manager for <span className="text-gradient">everything you copy</span>
+          <p className="text-sm font-semibold tracking-wide text-link uppercase">
+            Highlighted features
+          </p>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+            Everything in the app, documented
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Stop re-copying the same snippet ten times a day. FyClip keeps your
-            whole clipboard organised, searchable and ready to paste — in
-            seconds, not minutes.
+            No invented features — this section mirrors the FyClip app
+            repository: capture, search, organisation, actions, security and
+            system integration, exactly as the app implements them.
           </p>
         </motion.div>
 
-        {/* Bento highlights */}
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {bento.map((card, i) => (
+        {/* Highlights */}
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {highlights.map((card, i) => (
             <motion.article
               key={card.title}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: (i % 2) * 0.1 }}
+              transition={{ duration: 0.4, delay: (i % 2) * 0.08 }}
               className={cn(
-                "card-glow group overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7",
-                card.wide && "md:col-span-2 lg:col-span-1 xl:col-span-1"
+                "card-glow group rounded-md border border-border bg-card p-6",
+                card.wide && "md:col-span-2 lg:col-span-1"
               )}
             >
               <div className="flex items-start gap-4">
-                <span
-                  className={cn(
-                    "flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3",
-                    card.gradient
-                  )}
-                >
-                  <card.icon className="size-6" />
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-muted text-link">
+                  <card.icon className="size-5.5" />
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold tracking-tight">{card.title}</h3>
+                  <h3 className="text-lg font-bold tracking-tight">{card.title}</h3>
                   <p className="mt-1.5 leading-relaxed text-muted-foreground">
                     {card.description}
                   </p>
@@ -367,45 +331,43 @@ export function Features() {
 
         {/* Explore-all toolbar */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.45 }}
-          className="mt-20"
+          transition={{ duration: 0.4 }}
+          className="mt-16"
         >
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
                 Explore all {totalFeatures} features
               </h3>
               <p className="mt-1.5 text-muted-foreground">
-                Filter by category or search — go on, press{" "}
-                <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold">
+                Filter by category or search — press{" "}
+                <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold">
                   /
                 </kbd>{" "}
                 to jump to search.
               </p>
             </div>
             <p className="text-sm font-medium text-muted-foreground" aria-live="polite">
-              Showing{" "}
-              <span className="font-bold text-foreground">{shownCount}</span> of{" "}
+              Showing <span className="font-bold text-foreground">{shownCount}</span> of{" "}
               {totalFeatures} features
             </p>
           </div>
 
-          {/* Search + category tabs */}
           <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center">
             <label className="relative block w-full lg:max-w-sm">
               <span className="sr-only">Search features</span>
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 ref={searchRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search features… e.g. encryption"
-                className="h-11 w-full rounded-xl border border-border bg-card pr-10 pl-10 text-sm shadow-sm outline-none placeholder:text-muted-foreground/70 focus:border-primary/50 focus:ring-2 focus:ring-primary/25"
+                placeholder="Search features… e.g. snippets"
+                className="h-10 w-full rounded-md border border-input bg-card pr-10 pl-9 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-ring focus:ring-1 focus:ring-ring"
               />
-              <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground">
+              <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground">
                 /
               </kbd>
             </label>
@@ -413,7 +375,7 @@ export function Features() {
             <div
               role="tablist"
               aria-label="Feature categories"
-              className="flex gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar"
+              className="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:pb-0"
             >
               {categories.map((cat) => {
                 const count =
@@ -428,17 +390,19 @@ export function Features() {
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(cat)}
                     className={cn(
-                      "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-all",
+                      "inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors",
                       isActive
-                        ? "border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-violet-600/25"
-                        : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-card text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {cat}
                     <span
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums",
-                        isActive ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"
+                        "rounded px-1.5 py-0.5 text-[11px] font-bold tabular-nums",
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-muted text-muted-foreground"
                       )}
                     >
                       {count}
@@ -453,70 +417,59 @@ export function Features() {
         {/* Feature grid */}
         {shownCount > 0 ? (
           <div className="mt-8 space-y-10">
-            {filtered.map((category) => {
-              const style = categoryStyles[category.category]
-              return (
-                <div key={category.category}>
-                  {activeCategory === "All" && !query.trim() && (
-                    <div className="mb-4 flex items-center gap-3">
-                      <h4 className="text-base font-bold tracking-tight">
-                        {category.category}
-                      </h4>
-                      <span className="text-sm text-muted-foreground">
-                        {style?.blurb}
-                      </span>
-                      <span className="h-px flex-1 bg-border" aria-hidden="true" />
-                    </div>
-                  )}
-                  <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <AnimatePresence mode="popLayout">
-                      {category.items.map((feature) => {
-                        const Icon = iconMap[feature.icon] ?? Sparkles
-                        return (
-                          <motion.article
-                            key={`${category.category}-${feature.title}`}
-                            layout
-                            initial={{ opacity: 0, scale: 0.94 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.94 }}
-                            transition={{ duration: 0.2 }}
-                            className="card-glow group rounded-2xl border border-border bg-card p-5 shadow-sm"
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <span
-                                className={cn(
-                                  "flex size-11 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md transition-transform duration-300 group-hover:scale-110",
-                                  style?.gradient ?? "from-indigo-500 to-violet-600"
-                                )}
-                              >
-                                <Icon className="size-5.5" />
-                              </span>
-                              <span
-                                className={cn(
-                                  "rounded-full px-2 py-0.5 text-[11px] font-semibold",
-                                  style?.chip
-                                )}
-                              >
-                                {category.category}
-                              </span>
-                            </div>
-                            <h5 className="mt-4 font-bold tracking-tight">{feature.title}</h5>
-                            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                              {feature.description}
-                            </p>
-                          </motion.article>
-                        )
-                      })}
-                    </AnimatePresence>
-                  </motion.div>
-                </div>
-              )
-            })}
+            {filtered.map((category) => (
+              <div key={category.category}>
+                {activeCategory === "All" && !query.trim() && (
+                  <div className="mb-4 flex items-center gap-3">
+                    <h4 className="text-base font-bold tracking-tight">
+                      {category.category}
+                    </h4>
+                    <span className="text-sm text-muted-foreground">
+                      {categoryBlurb[category.category]}
+                    </span>
+                    <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                  </div>
+                )}
+                <motion.div layout className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <AnimatePresence mode="popLayout">
+                    {category.items.map((feature) => {
+                      const Icon = iconMap[feature.icon] ?? FolderOpen
+                      return (
+                        <motion.article
+                          key={`${category.category}-${feature.title}`}
+                          layout
+                          initial={{ opacity: 0, scale: 0.97 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.97 }}
+                          transition={{ duration: 0.18 }}
+                          className="card-glow group rounded-md border border-border bg-card p-5"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="flex size-10 items-center justify-center rounded-md bg-muted text-link transition-colors group-hover:bg-selected">
+                              <Icon className="size-5" />
+                            </span>
+                            <span className="rounded bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                              {category.category}
+                            </span>
+                          </div>
+                          <h5 className="mt-4 font-bold tracking-tight">
+                            {feature.title}
+                          </h5>
+                          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                            {feature.description}
+                          </p>
+                        </motion.article>
+                      )
+                    })}
+                  </AnimatePresence>
+                </motion.div>
+              </div>
+            ))}
           </div>
         ) : (
-          <div className="mt-8 rounded-3xl border border-dashed border-border bg-card/60 px-6 py-16 text-center">
-            <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
-              <SearchX className="size-7" />
+          <div className="mt-8 rounded-md border border-dashed border-border bg-card/60 px-6 py-14 text-center">
+            <span className="mx-auto flex size-12 items-center justify-center rounded-md bg-muted text-muted-foreground">
+              <SearchX className="size-6" />
             </span>
             <h4 className="mt-4 text-lg font-bold">No features match “{query}”</h4>
             <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
@@ -528,7 +481,7 @@ export function Features() {
                 setQuery("")
                 setActiveCategory("All")
               }}
-              className="mt-5 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 hover:brightness-110"
+              className="mt-5 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
             >
               Show all {totalFeatures} features
             </button>
@@ -543,23 +496,23 @@ export function Features() {
                 setQuery("")
                 setActiveCategory("All")
               }}
-              className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+              className="text-sm font-semibold text-link underline-offset-4 hover:underline"
             >
               Clear filters
             </button>
           </p>
         )}
 
-        {/* Small print strip */}
+        {/* Documented defaults strip */}
         <p className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="size-4 text-primary" /> Set up in under a minute
+            <History className="size-4 text-link" /> Default limit: 1,000 unpinned items
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="size-4 text-emerald-500" /> No telemetry, no account
+            <Lock className="size-4 text-link" /> AES-256-GCM encrypted local storage
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Zap className="size-4 text-amber-500" /> Lightweight — &lt;50&nbsp;MB RAM
+            <Pause className="size-4 text-link" /> Pause capture defaults to 5 minutes
           </span>
         </p>
       </Container>

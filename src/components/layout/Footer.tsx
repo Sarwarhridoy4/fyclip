@@ -26,7 +26,6 @@ const columns = [
         external: true,
       },
       { name: "Report an issue", href: `${siteConfig.links.github}/issues`, external: true },
-      { name: "Snap Store", href: "https://snapcraft.io/fyclip", external: true },
     ],
   },
   {
@@ -60,25 +59,26 @@ export function Footer() {
                 alt=""
                 width={36}
                 height={36}
-                className="size-9 rounded-[10px] shadow-md shadow-violet-600/20"
+                className="size-9 rounded-md"
               />
-              <span className="text-lg font-extrabold tracking-tight">
-                Fy<span className="text-gradient">Clip</span>
+              <span className="text-lg font-bold tracking-tight">
+                FyClip
               </span>
             </Link>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Your clipboard, supercharged. The advanced open-source clipboard
-              manager for Linux, Windows and macOS.
+              A desktop clipboard manager for text, images, HTML, and files,
+              built with Go and Fyne — for people who copy a lot and want fast
+              recall, reliable history, and safer local storage.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
                 <span className="relative flex size-2">
-                  <span className="absolute h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative size-2 rounded-full bg-emerald-500" />
+                  <span className="absolute h-full w-full animate-ping rounded-full bg-primary/50 opacity-60" />
+                  <span className="relative size-2 rounded-full bg-primary" />
                 </span>
                 Free &amp; open-source
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
                 <CircleDot className="size-3.5 text-primary" />
                 MIT licensed
               </span>
@@ -89,7 +89,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="FyClip on GitHub"
-                className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
+                className="flex size-10 items-center justify-center rounded-md border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
               >
                 <GithubIcon className="size-5" />
               </a>
@@ -98,7 +98,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="FyClip releases"
-                className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
+                className="flex size-10 items-center justify-center rounded-md border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
               >
                 <Download className="size-5" />
               </a>
@@ -107,14 +107,14 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Report an issue"
-                className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
+                className="flex size-10 items-center justify-center rounded-md border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
               >
                 <Bug className="size-5" />
               </a>
               <a
                 href="#features"
                 aria-label="Highlighted features"
-                className="flex size-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
+                className="flex size-10 items-center justify-center rounded-md border border-border bg-background text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-foreground"
               >
                 <Sparkles className="size-5" />
               </a>
@@ -133,7 +133,7 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
+                        className="group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-link"
                       >
                         {link.name}
                         <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -141,7 +141,7 @@ export function Footer() {
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                        className="text-sm text-muted-foreground transition-colors hover:text-link"
                       >
                         {link.name}
                       </Link>
@@ -164,7 +164,7 @@ export function Footer() {
               href="https://github.com/Sarwarhridoy4"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
+              className="font-semibold text-foreground underline-offset-4 hover:text-link hover:underline"
             >
               Sarwar Hridoy
             </a>

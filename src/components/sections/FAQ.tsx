@@ -26,16 +26,15 @@ export function FAQ() {
               <p className="text-xs font-bold tracking-widest text-primary uppercase">
                 FAQ
               </p>
-              <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-                Questions? <span className="text-gradient">Answered.</span>
+              <h2 className="mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+                Frequently asked questions
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                Everything you need to know about installing, privacy and
-                getting the most out of FyClip.
+                Installation, security and updating — answered from the app’s own documentation.
               </p>
 
-              <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-sm">
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white shadow-md">
+              <div className="mt-8 rounded-md border border-border bg-card p-6">
+                <span className="flex size-11 items-center justify-center rounded-md bg-muted text-link">
                   <MessageCircleQuestion className="size-5.5" />
                 </span>
                 <h3 className="mt-4 font-bold tracking-tight">Still stuck?</h3>
@@ -47,7 +46,7 @@ export function FAQ() {
                   href={`${siteConfig.links.github}/issues`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-semibold transition hover:bg-muted"
+                  className="mt-4 inline-flex items-center gap-2 rounded-md border border-border bg-background px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-muted"
                 >
                   <GithubIcon className="size-4" />
                   Ask on GitHub
@@ -69,8 +68,8 @@ export function FAQ() {
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
                   className={cn(
-                    "overflow-hidden rounded-2xl border bg-card shadow-sm transition-colors",
-                    open ? "border-primary/40 ring-1 ring-primary/15" : "border-border"
+                    "overflow-hidden rounded-md border bg-card transition-colors",
+                    open ? "border-primary" : "border-border"
                   )}
                 >
                   <button

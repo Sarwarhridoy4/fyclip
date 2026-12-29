@@ -12,11 +12,11 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "FyClip - Advanced Clipboard Manager for Linux, Windows & macOS",
   description:
-    "FyClip is the most advanced open-source clipboard manager. Unlimited clipboard history, smart search, image support, favorites, and more. Free download for Linux, Windows, and macOS.",
+    "A desktop clipboard manager for text, images, HTML, and files, built with Go and Fyne. Searchable history, pinning, snippets, and encrypted local storage. Free download for Linux, Windows, and macOS.",
   openGraph: {
     title: "FyClip - Advanced Clipboard Manager",
     description:
-      "Free, open-source clipboard manager with unlimited history and smart search.",
+      "Free, open-source clipboard manager for text, images, HTML, and files.",
     type: "website",
   },
 }
@@ -28,7 +28,7 @@ export default function Home() {
     name: "FyClip",
     applicationCategory: "Productivity",
     description:
-      "Advanced open-source clipboard manager for Linux, Windows, and macOS with unlimited history, smart search, image support, and more.",
+      "Desktop clipboard manager for text, images, HTML, and files, built with Go and Fyne. Searchable history, pinning, snippets, and AES-256-GCM encrypted local storage.",
     url: siteConfig.url,
     author: {
       "@type": "Person",

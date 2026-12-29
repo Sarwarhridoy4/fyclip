@@ -15,7 +15,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "FyClip - Advanced Clipboard Manager for Linux, Windows & macOS",
-  description: "FyClip is the most advanced open-source clipboard manager for Linux, Windows, and macOS. Featuring unlimited clipboard history, smart search, image support, and productivity tools.",
+  description: "A desktop clipboard manager for text, images, HTML, and files, built with Go and Fyne. Searchable history, pinning, snippets, and AES-256-GCM encrypted local storage.",
   keywords: [
     "clipboard manager",
     "clipboard history",
@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     "open source clipboard",
     "clipboard utility",
     "copy paste manager",
-    "clipboard sync",
     "image clipboard",
     "text clipboard manager",
   ],
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "FyClip - Advanced Clipboard Manager for Linux, Windows & macOS",
-    description: "The most advanced open-source clipboard manager with unlimited history, smart search, and image support. Available for Linux, Windows, and macOS.",
+    description: "A desktop clipboard manager for text, images, HTML, and files. Searchable history, pinning, snippets, and encrypted local storage for Linux, Windows, and macOS.",
     url: "https://fyclip.vercel.app",
     siteName: "FyClip",
     images: [
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FyClip - Advanced Clipboard Manager",
-    description: "The most advanced open-source clipboard manager with unlimited history, smart search, and image support.",
+    description: "A desktop clipboard manager for text, images, HTML, and files, built with Go and Fyne.",
     images: ["https://fyclip.vercel.app/og-image.png"],
     creator: "@SarwarHridoy",
   },

@@ -4,12 +4,12 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
 @theme {
   --font-sans: "Inter Variable", ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -22,11 +22,11 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -39,6 +39,10 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-link: var(--link);
+  --color-selected: var(--selected-bg);
+  --color-app-btn: var(--app-btn-bg);
+  --color-app-field: var(--app-field-bg);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -52,68 +56,89 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+  Colours matched to the FyClip desktop app (Fyne default theme, as shown
+  in the app's own screenshots):
+  - dark panels #171718 on #111112, neutral buttons #28292e
+  - selected row deep navy #112c52
+  - blue focus/selection accent #2450a5 / #296ff6
+  Light mode is the same neutral palette inverted (Fyne light variant).
+*/
 :root {
-  --background: oklch(0.985 0.002 247);
-  --foreground: oklch(0.21 0.02 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.02 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.02 265);
-  --primary: oklch(0.511 0.262 276.966);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.003 264);
-  --secondary-foreground: oklch(0.278 0.03 265);
-  --muted: oklch(0.967 0.003 264);
-  --muted-foreground: oklch(0.551 0.023 264);
-  --accent: oklch(0.967 0.003 264);
-  --accent-foreground: oklch(0.278 0.03 265);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0.004 264);
-  --input: oklch(0.922 0.004 264);
-  --ring: oklch(0.511 0.262 276.966);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0.002 247);
-  --sidebar-foreground: oklch(0.21 0.02 265);
-  --sidebar-primary: oklch(0.511 0.262 276.966);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.967 0.003 264);
-  --sidebar-accent-foreground: oklch(0.278 0.03 265);
-  --sidebar-border: oklch(0.922 0.004 264);
-  --sidebar-ring: oklch(0.511 0.262 276.966);
+  --background: #f5f5f5;
+  --foreground: #212121;
+  --card: #ffffff;
+  --card-foreground: #212121;
+  --popover: #ffffff;
+  --popover-foreground: #212121;
+  --primary: #2450a5;
+  --primary-foreground: #ffffff;
+  --link: #2450a5;
+  --secondary: #ececec;
+  --secondary-foreground: #212121;
+  --muted: #ececec;
+  --muted-foreground: #6e6e6e;
+  --accent: #ececec;
+  --accent-foreground: #212121;
+  --destructive: #c0392b;
+  --border: #dbdbdb;
+  --input: #c4c4c4;
+  --ring: #2450a5;
+  --selected-bg: #dce9f8;
+  --app-btn-bg: #ececec;
+  --app-field-bg: #ffffff;
+  --chart-1: #2450a5;
+  --chart-2: #296ff6;
+  --chart-3: #6e6e6e;
+  --chart-4: #a3a3a3;
+  --chart-5: #212121;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #212121;
+  --sidebar-primary: #2450a5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ececec;
+  --sidebar-accent-foreground: #212121;
+  --sidebar-border: #dbdbdb;
+  --sidebar-ring: #2450a5;
 }
 
 .dark {
-  --background: oklch(0.16 0.02 275);
-  --foreground: oklch(0.962 0.003 264);
-  --card: oklch(0.205 0.022 275);
-  --card-foreground: oklch(0.962 0.003 264);
-  --popover: oklch(0.205 0.022 275);
-  --popover-foreground: oklch(0.962 0.003 264);
-  --primary: oklch(0.62 0.23 277);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.255 0.022 275);
-  --secondary-foreground: oklch(0.962 0.003 264);
-  --muted: oklch(0.255 0.022 275);
-  --muted-foreground: oklch(0.72 0.018 264);
-  --accent: oklch(0.255 0.022 275);
-  --accent-foreground: oklch(0.962 0.003 264);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 13%);
-  --ring: oklch(0.62 0.23 277);
-  --sidebar: oklch(0.205 0.022 275);
-  --sidebar-foreground: oklch(0.962 0.003 264);
-  --sidebar-primary: oklch(0.62 0.23 277);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.255 0.022 275);
-  --sidebar-accent-foreground: oklch(0.962 0.003 264);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.62 0.23 277);
+  --background: #111112;
+  --foreground: #f2f2f2;
+  --card: #171718;
+  --card-foreground: #f2f2f2;
+  --popover: #1e1e1f;
+  --popover-foreground: #f2f2f2;
+  --primary: #2f6bc0;
+  --primary-foreground: #ffffff;
+  --link: #7aa7e8;
+  --secondary: #28292e;
+  --secondary-foreground: #e8e8e8;
+  --muted: #202023;
+  --muted-foreground: #a3a3a3;
+  --accent: #28292e;
+  --accent-foreground: #f2f2f2;
+  --destructive: #e0655a;
+  --border: #2e2e30;
+  --input: #3d3d40;
+  --ring: #4a86d8;
+  --selected-bg: #112c52;
+  --app-btn-bg: #28292e;
+  --app-field-bg: #202023;
+  --chart-1: #7aa7e8;
+  --chart-2: #296ff6;
+  --chart-3: #a3a3a3;
+  --chart-4: #6e6e6e;
+  --chart-5: #f2f2f2;
+  --sidebar: #171718;
+  --sidebar-foreground: #f2f2f2;
+  --sidebar-primary: #2f6bc0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #28292e;
+  --sidebar-accent-foreground: #f2f2f2;
+  --sidebar-border: #2e2e30;
+  --sidebar-ring: #4a86d8;
 }
 
 @layer base {
@@ -132,7 +157,7 @@
   }
 
   ::selection {
-    background: oklch(0.511 0.262 276.966);
+    background: #2450a5;
     color: white;
   }
 
@@ -167,36 +192,12 @@
 }
 
 @layer utilities {
-  /* Brand gradient text */
-  .text-gradient {
-    @apply bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent;
-  }
-
-  /* Subtle dotted/grid backdrop used behind hero & CTA */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
-
-  .mask-fade-y {
-    mask-image: linear-gradient(to bottom, transparent, black 12%, black 72%, transparent);
-  }
-
-  .mask-fade-x {
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-
-  /* Card hover glow border effect */
+  /* Flat card hover — border darkens, no shadow/glow, matching the app's flat UI */
   .card-glow {
-    position: relative;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
   }
   .card-glow:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 45px -18px color-mix(in oklch, var(--primary) 38%, transparent);
-    border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+    border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
   }
 
   .no-scrollbar::-webkit-scrollbar {

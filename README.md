@@ -128,7 +128,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🔗 Links
 
-- **FyClip App**: [https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager](https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager)
+- **FyClip App**: [https://github.com/Sarwarhridoy4/FyClip__Advanced-Clipboard-Manager](https://github.com/Sarwarhridoy4/FyClip__Advanced-Clipboard-Manager)
 - **Documentation**: Coming soon
 - **Discord**: Coming soon
 
