@@ -78,11 +78,11 @@ export function Screenshots() {
         <p className="text-xs font-bold tracking-widest text-primary uppercase">
           Screenshots
         </p>
-        <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-          See it <span className="text-gradient">in action</span>
+        <h2 className="mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+          The app itself
         </h2>
         <p className="mt-3 text-lg text-muted-foreground">
-          A clean, fast interface that stays out of your way — until you need it.
+          Screenshots from the app repository (main_window.png and friends), loaded live from GitHub.
         </p>
       </div>
       {!loading && screenshots.length > 1 && (
@@ -91,7 +91,7 @@ export function Screenshots() {
             type="button"
             onClick={prevSlide}
             aria-label="Previous screenshot"
-            className="flex size-11 items-center justify-center rounded-full border border-border bg-card shadow-sm transition hover:border-primary/40 hover:text-primary"
+            className="flex size-10 items-center justify-center rounded-md border border-border bg-card transition-colors hover:bg-muted"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -99,7 +99,7 @@ export function Screenshots() {
             type="button"
             onClick={nextSlide}
             aria-label="Next screenshot"
-            className="flex size-11 items-center justify-center rounded-full border border-border bg-card shadow-sm transition hover:border-primary/40 hover:text-primary"
+            className="flex size-10 items-center justify-center rounded-md border border-border bg-card transition-colors hover:bg-muted"
           >
             <ChevronRight className="size-5" />
           </button>
@@ -116,13 +116,13 @@ export function Screenshots() {
         <div className="mt-10">
           {loading ? (
             <div
-              className="aspect-video w-full animate-pulse rounded-3xl border border-border bg-muted"
+              className="aspect-video w-full animate-pulse rounded-md border border-border bg-muted"
               role="status"
               aria-label="Loading screenshots"
             />
           ) : screenshots.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-border bg-card/60 px-6 py-16 text-center">
-              <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+            <div className="rounded-md border border-dashed border-border bg-card/60 px-6 py-16 text-center">
+              <span className="mx-auto flex size-14 items-center justify-center rounded-md bg-muted text-muted-foreground">
                 <ImageOff className="size-7" />
               </span>
               <h3 className="mt-4 text-lg font-bold">Screenshots coming soon</h3>
@@ -134,7 +134,7 @@ export function Screenshots() {
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 hover:brightness-110"
+                className="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
               >
                 <GithubIcon className="size-4" />
                 View on GitHub
@@ -148,7 +148,7 @@ export function Screenshots() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5 }}
-                className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-xl shadow-violet-600/5"
+                className="group relative overflow-hidden rounded-md border border-border bg-card"
               >
                 <div className="relative aspect-video w-full">
                   <AnimatePresence mode="wait" initial={false}>

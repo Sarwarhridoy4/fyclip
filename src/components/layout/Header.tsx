@@ -36,23 +36,23 @@ function ThemeToggle({ className }: { className?: string }) {
     { value: "system", label: "System mode", icon: Monitor },
   ] as const
 
-  const active = mounted ? theme : undefined
-  const effective = active === "system" || !active ? resolvedTheme : active
+  const effective =
+    !mounted || theme === "system" || !theme ? resolvedTheme : theme
 
   return (
     <div
       role="group"
       aria-label="Theme"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full border border-border bg-muted/70 p-1",
+        "inline-flex items-center gap-0.5 rounded-md border border-border bg-muted p-0.5",
         className
       )}
     >
       {options.map(({ value, label, icon: Icon }) => {
         const isActive =
-          value === "light" || value === "dark"
-            ? mounted && effective === value && active !== "system"
-            : mounted && active === "system"
+          value === "system"
+            ? mounted && theme === "system"
+            : mounted && theme !== "system" && effective === value
         return (
           <button
             key={value}
@@ -62,9 +62,9 @@ function ThemeToggle({ className }: { className?: string }) {
             aria-pressed={isActive}
             suppressHydrationWarning
             className={cn(
-              "flex size-8 items-center justify-center rounded-full transition-all",
+              "flex size-8 items-center justify-center rounded transition-colors",
               isActive
-                ? "bg-background text-foreground shadow-sm ring-1 ring-border"
+                ? "bg-card text-foreground shadow-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -103,15 +103,15 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all duration-300",
+        "sticky top-0 z-50 border-b transition-colors duration-200",
         scrolled || mobileMenuOpen
-          ? "border-b border-border bg-background/85 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)] backdrop-blur-xl"
-          : "border-b border-transparent bg-background/60 backdrop-blur-md"
+          ? "border-border bg-background/95 backdrop-blur"
+          : "border-transparent bg-background/80 backdrop-blur"
       )}
     >
       <Container>
         <nav
-          className="flex h-16 items-center justify-between gap-3"
+          className="flex h-14 items-center justify-between gap-3"
           aria-label="Main navigation"
         >
           {/* Logo */}
@@ -123,14 +123,12 @@ export function Header() {
             <Image
               src="/images/icon.png"
               alt=""
-              width={36}
-              height={36}
-              className="size-9 rounded-[10px] shadow-md shadow-violet-600/20"
+              width={32}
+              height={32}
+              className="size-8 rounded-md"
               priority
             />
-            <span className="text-lg font-extrabold tracking-tight">
-              Fy<span className="text-gradient">Clip</span>
-            </span>
+            <span className="text-[17px] font-bold tracking-tight">FyClip</span>
           </Link>
 
           {/* Desktop navigation */}
@@ -139,7 +137,7 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 {item.name}
               </Link>
@@ -147,24 +145,24 @@ export function Header() {
           </div>
 
           {/* Right side */}
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <a
               href={siteConfig.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-background px-3.5 text-sm font-medium transition-colors hover:bg-muted"
+              className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted"
             >
               <GithubIcon className="size-4" />
               <span className="hidden xl:inline">GitHub</span>
               <span className="inline-flex items-center gap-1 text-muted-foreground">
-                <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                <Star className="size-3.5 fill-primary text-primary" />
                 {stars !== null ? formatCount(stars) : "Star"}
               </span>
             </a>
             <ThemeToggle />
             <a
               href="#download"
-              className="inline-flex h-9 items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 px-4 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:brightness-110"
+              className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               <Download className="size-4" />
               Download
@@ -174,7 +172,7 @@ export function Header() {
           {/* Mobile toggle */}
           <button
             type="button"
-            className="flex size-10 items-center justify-center rounded-xl border border-border bg-background lg:hidden"
+            className="flex size-10 items-center justify-center rounded-md border border-border bg-card lg:hidden"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -191,34 +189,34 @@ export function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
             className="overflow-hidden border-t border-border lg:hidden"
           >
-            <Container className="py-4">
+            <Container className="py-3">
               <div className="flex flex-col gap-1">
                 {navigation.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-muted"
+                    className="rounded-md px-3 py-2.5 text-base font-medium transition-colors hover:bg-muted"
                   >
                     {item.name}
                   </Link>
                 ))}
               </div>
 
-              <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
-                <div className="flex items-center justify-between">
+              <div className="mt-3 flex flex-col gap-2.5 border-t border-border pt-3">
+                <div className="flex items-center justify-between px-1">
                   <span className="text-sm font-medium text-muted-foreground">
-                    Appearance
+                    Theme
                   </span>
                   <ThemeToggle />
                 </div>
                 <a
                   href="#download"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 text-base font-semibold text-white shadow-lg shadow-violet-600/25"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary text-base font-semibold text-primary-foreground"
                 >
                   <Download className="size-5" />
                   Download FyClip
@@ -227,13 +225,13 @@ export function Header() {
                   href={siteConfig.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border bg-background text-base font-semibold"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-card text-base font-semibold"
                 >
                   <GithubIcon className="size-5" />
                   Star on GitHub
                   {stars !== null && (
                     <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-                      <Star className="size-4 fill-amber-400 text-amber-400" />
+                      <Star className="size-4 fill-primary text-primary" />
                       {formatCount(stars)}
                     </span>
                   )}

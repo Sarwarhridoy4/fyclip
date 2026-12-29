@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'raw.githubusercontent.com',
-        pathname: '/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager/**',
+        pathname: '/Sarwarhridoy4/FyClip__Advanced-Clipboard-Manager/**',
       },
     ],
   },
@@ -61,7 +61,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/github',
-        destination: 'https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager',
+        destination: 'https://github.com/Sarwarhridoy4/FyClip__Advanced-Clipboard-Manager',
         permanent: true,
       },
     ]

@@ -10,72 +10,75 @@ const steps = [
     icon: Copy,
     title: "Copy as usual",
     description:
-      "Press Ctrl/Cmd + C in any app. FyClip quietly captures text, code, links, images and files in the background — no workflow change needed.",
+      "Capture is automatic for text, images, HTML and files — with clipboard size limits, background image thumbnails, and hash-based duplicate detection.",
+    shortcut: "Tray icon shows recent items",
   },
   {
     number: "02",
     icon: Search,
-    title: "Find it in an instant",
+    title: "Find it in the list",
     description:
-      "Open FyClip and search across your entire history. Filter by type, pin the keepers, tag them, or mark them as favourites.",
+      "Press Ctrl+F and type. Results are debounced with a live count; switch modes with Aa, sort or filter by date, pin what you reuse.",
+    shortcut: "Ctrl+F · ↑ ↓ navigate · Home/End",
   },
   {
     number: "03",
     icon: ClipboardPaste,
-    title: "Paste & go",
+    title: "Copy it back",
     description:
-      "Pick the clip and it's back on your clipboard, formatting intact — ready to drop into your document, editor or chat.",
+      "Enter or Ctrl+C copies the selected item. Ctrl+Enter copies and hides the window, and the Quick Panel puts your history one hotkey away in any app.",
+    shortcut: "Enter / Ctrl+C · Ctrl+Enter · Ctrl+Shift+V",
   },
 ]
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="scroll-mt-20 py-20 lg:py-28">
+    <section id="how-it-works" className="scroll-mt-20 border-y border-border bg-muted/40 py-20 lg:py-24">
       <Container>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-2xl text-center"
+          transition={{ duration: 0.4 }}
+          className="max-w-3xl"
         >
-          <p className="text-xs font-bold tracking-widest text-primary uppercase">
+          <p className="text-sm font-semibold tracking-wide text-link uppercase">
             How it works
           </p>
-          <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-            Copy. Find. <span className="text-gradient">Paste.</span>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+            Copy, search, copy back
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Three seconds to learn, a lifetime of not losing things you copied.
+            The app&apos;s own shortcuts and workflow — nothing extra to learn.
           </p>
         </motion.div>
 
-        <div className="relative mt-14 grid gap-5 md:grid-cols-3">
-          {/* connector line */}
-          <div
-            className="absolute top-16 right-[16%] left-[16%] hidden h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent md:block"
-            aria-hidden="true"
-          />
+        <div className="relative mt-12 grid gap-4 md:grid-cols-3">
           {steps.map((step, i) => (
             <motion.article
               key={step.number}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: i * 0.12 }}
-              className="card-glow relative rounded-3xl border border-border bg-card p-7 shadow-sm"
+              transition={{ duration: 0.4, delay: i * 0.1 }}
+              className="card-glow relative rounded-md border border-border bg-card p-6"
             >
-              <span className="absolute top-5 right-6 font-mono text-sm font-bold text-muted-foreground/40">
+              <span className="absolute top-5 right-6 font-mono text-sm font-bold text-muted-foreground/50">
                 {step.number}
               </span>
-              <span className="relative flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 text-white shadow-lg shadow-violet-600/25">
-                <step.icon className="size-7" />
+              <span className="flex size-11 items-center justify-center rounded-md bg-muted text-link">
+                <step.icon className="size-6" />
               </span>
-              <h3 className="mt-5 text-xl font-bold tracking-tight">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{step.description}</p>
+              <h3 className="mt-5 text-lg font-bold tracking-tight">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {step.description}
+              </p>
+              <p className="mt-4 border-t border-border pt-3.5 font-mono text-xs text-muted-foreground">
+                {step.shortcut}
+              </p>
               {i < steps.length - 1 && (
                 <ArrowRight
-                  className="absolute top-1/2 -right-4 z-10 hidden size-6 -translate-y-1/2 text-primary/50 md:block"
+                  className="absolute top-1/2 -right-3.5 z-10 hidden size-5 -translate-y-1/2 text-muted-foreground md:block"
                   aria-hidden="true"
                 />
               )}

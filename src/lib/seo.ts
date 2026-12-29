@@ -54,14 +54,14 @@ export const seoConfig = {
       "image": "https://fyclip.vercel.app/og-image.png",
       "description": "Advanced open-source clipboard manager",
       "sameAs": [
-        "https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager"
+        "https://github.com/Sarwarhridoy4/FyClip__Advanced-Clipboard-Manager"
       ],
     },
   },
 
   // Social media handles
   social: {
-    github: "https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager",
+    github: "https://github.com/Sarwarhridoy4/FyClip__Advanced-Clipboard-Manager",
     twitter: "https://twitter.com/SarwarHridoy",
   },
 
@@ -109,5 +109,5 @@ export const internalLinks = {
   faq: "/#faq",
   screenshots: "/#screenshots",
   cta: "/#cta",
-  github: "https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager",
+  github: "https://github.com/Sarwarhridoy4/FyClip__Advanced-Clipboard-Manager",
 };

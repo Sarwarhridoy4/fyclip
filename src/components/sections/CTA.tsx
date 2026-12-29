@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
-import { Download, Star, Sparkles, MonitorSmartphone } from "lucide-react"
+import { Download, Star, Tag, History } from "lucide-react"
 import { Container } from "@/components/ui/container"
 import { GithubIcon } from "@/components/ui/github-icon"
 import { getRepoInfo, getLatestRelease } from "@/lib/github"
 import { siteConfig } from "@/lib/constants"
 
-function useCountUp(target: number, active: boolean, duration = 1200) {
+function useCountUp(target: number, active: boolean, duration = 1000) {
   const [value, setValue] = useState(0)
   useEffect(() => {
     if (!active || target <= 0) return
@@ -34,6 +34,7 @@ function formatNumber(num: number): string {
 export function CTA() {
   const [stars, setStars] = useState<number | null>(null)
   const [downloads, setDownloads] = useState<number | null>(null)
+  const [version, setVersion] = useState<string | null>(null)
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: "-80px" })
 
@@ -43,10 +44,12 @@ export function CTA() {
       .then(([repo, release]) => {
         if (!alive) return
         if (repo) setStars(repo.stargazers_count)
-        if (release)
+        if (release) {
           setDownloads(
             release.assets.reduce((sum, a) => sum + (a.download_count || 0), 0)
           )
+          setVersion(release.tag_name)
+        }
       })
       .catch(() => {})
     return () => {
@@ -68,50 +71,51 @@ export function CTA() {
       value: downloads === null ? "—" : formatNumber(animatedDownloads),
       label: "Latest-release downloads",
     },
-    { icon: Sparkles, value: "24+", label: "Features built in" },
-    { icon: MonitorSmartphone, value: "3", label: "Platforms supported" },
+    {
+      icon: Tag,
+      value: version ?? "—",
+      label: "Latest release",
+    },
+    {
+      icon: History,
+      value: "1,000",
+      label: "Default unpinned history limit",
+    },
   ]
 
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-20 lg:py-24">
       <Container>
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.55 }}
-          className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 px-6 py-14 text-center text-white shadow-2xl shadow-violet-600/30 sm:px-12 lg:px-16 lg:py-20"
+          transition={{ duration: 0.45 }}
+          className="rounded-md border border-border bg-[#171718] px-6 py-12 text-center text-white sm:px-12 lg:px-16 lg:py-16 dark:bg-card"
         >
-          {/* Decorations */}
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div className="bg-grid mask-fade-y absolute inset-0 opacity-20 [filter:invert(1)]" />
-            <div className="absolute -top-24 -left-24 size-72 rounded-full bg-white/15 blur-3xl" />
-            <div className="absolute -right-24 -bottom-24 size-72 rounded-full bg-cyan-300/25 blur-3xl" />
-          </div>
-
-          <div className="relative mx-auto max-w-2xl">
-            <h2 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-              Ready to supercharge your clipboard?
+          <div className="mx-auto max-w-2xl">
+            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+              FyClip — Clipboard Manager
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-white/80">
-              Join the power users who stopped losing copies. Download FyClip
-              today — free, open-source, and private by design.
+            <p className="mt-3 leading-relaxed text-white/70 dark:text-muted-foreground">
+              A desktop clipboard manager for text, images, HTML, and files,
+              built with Go and Fyne. Free and MIT-licensed on GitHub.
             </p>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="#download"
-                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-white px-7 text-base font-bold text-violet-700 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl sm:w-auto"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
               >
                 <Download className="size-5" />
-                Download now
+                Go to downloads
               </a>
               <a
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-2xl border border-white/40 bg-white/10 px-7 text-base font-semibold backdrop-blur transition hover:bg-white/20 sm:w-auto"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-white/25 bg-transparent px-6 text-base font-semibold text-white transition-colors hover:bg-white/10 dark:border-border dark:text-foreground dark:hover:bg-muted sm:w-auto"
               >
                 <GithubIcon className="size-5" />
                 Star on GitHub
@@ -119,17 +123,17 @@ export function CTA() {
             </div>
           </div>
 
-          <dl className="relative mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 lg:grid-cols-4">
+          <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 lg:grid-cols-4">
             {stats.map(({ icon: Icon, value, label }) => (
               <div
                 key={label}
-                className="rounded-2xl bg-white/10 px-4 py-5 backdrop-blur-sm"
+                className="rounded-md border border-white/15 bg-white/5 px-4 py-4 dark:border-border dark:bg-muted/50"
               >
-                <dt className="flex items-center justify-center gap-1.5 text-xs font-medium text-white/75">
-                  <Icon className="size-3.5" />
-                  {label}
+                <dt className="flex items-center justify-center gap-1.5 text-xs font-medium text-white/60 dark:text-muted-foreground">
+                  <Icon className="size-3.5 shrink-0" />
+                  <span className="truncate">{label}</span>
                 </dt>
-                <dd className="mt-1.5 text-3xl font-extrabold tabular-nums">{value}</dd>
+                <dd className="mt-1.5 text-2xl font-bold tabular-nums">{value}</dd>
               </div>
             ))}
           </dl>

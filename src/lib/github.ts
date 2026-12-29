@@ -2,7 +2,7 @@ import { GitHubRelease, GitHubRepo } from "@/types"
 
 const GITHUB_API = "https://api.github.com"
 const REPO_OWNER = process.env.GITHUB_REPO_OWNER || "Sarwarhridoy4"
-const REPO_NAME = process.env.GITHUB_REPO_NAME || "FyClip---Advanced-Clipboard-Manager"
+const REPO_NAME = process.env.GITHUB_REPO_NAME || "FyClip__Advanced-Clipboard-Manager"
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN
 
 function getHeaders(): HeadersInit {

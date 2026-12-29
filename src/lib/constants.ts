@@ -1,88 +1,136 @@
 export const siteConfig = {
   name: "FyClip",
-  description: "Your clipboard, supercharged. The most advanced clipboard manager for Linux, Windows, and macOS.",
+  // Tagline from the app repository README.
+  description:
+    "A desktop clipboard manager for text, images, HTML, and files, built with Go and Fyne.",
   url: "https://fyclip.vercel.app",
   ogImage: "https://fyclip.vercel.app/og-image.png",
   links: {
-    github: "https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager",
+    github: "https://github.com/Sarwarhridoy4/FyClip__Advanced-Clipboard-Manager",
     discord: "#",
     twitter: "#",
   },
 }
 
+/*
+ * Everything below is taken from the FyClip app repository README
+ * (Features / Feature Overview / Performance / Security / Configuration).
+ * No marketing claims beyond what the app documents.
+ */
 export const features = [
   {
-    category: "Core",
+    category: "Capture",
     items: [
       {
-        title: "Clipboard History",
-        description: "Keep track of everything you copy with unlimited clipboard history.",
+        title: "Clipboard history",
+        description:
+          "Text, images, HTML and files are tracked automatically and saved across sessions.",
         icon: "history",
       },
       {
-        title: "Smart Search",
-        description: "Find any clipboard item instantly with powerful search functionality.",
-        icon: "search",
+        title: "Automatic categories",
+        description:
+          "Content is categorised at capture — Links, Code, Contacts, Images, Files, Text — and shown in each row.",
+        icon: "tags",
       },
       {
-        title: "Pin Favorites",
-        description: "Pin frequently used items for quick access.",
-        icon: "pin",
-      },
-      {
-        title: "Favorites",
-        description: "Mark items as favorites for easy retrieval.",
-        icon: "star",
-      },
-    ],
-  },
-  {
-    category: "Content",
-    items: [
-      {
-        title: "Image Support",
-        description: "Capture and manage screenshots and images seamlessly.",
+        title: "Image thumbnails",
+        description:
+          "150×150px thumbnails are generated in the background at capture/load and shown in list rows.",
         icon: "image",
       },
       {
-        title: "HTML Content",
-        description: "Preserve rich text formatting from web pages and documents.",
-        icon: "code",
-      },
-      {
-        title: "File Management",
-        description: "Copy and organize files and folders efficiently.",
-        icon: "file",
-      },
-      {
-        title: "Markdown",
-        description: "Full markdown support for developers and writers.",
-        icon: "markdown",
+        title: "Rich-text preview",
+        description:
+          "Select an item to preview its full content with “Render rich text”; JSON is pretty-printed automatically.",
+        icon: "file-text",
       },
     ],
   },
   {
-    category: "Organization",
+    category: "Search",
     items: [
       {
-        title: "Categories",
-        description: "Organize clips into custom categories for better management.",
-        icon: "folder",
+        title: "Debounced search",
+        description:
+          "Type in the search bar (Ctrl+F) to filter history; matching is debounced and the result count updates live.",
+        icon: "search",
       },
       {
-        title: "Tags",
-        description: "Add tags to clips for flexible organization.",
-        icon: "tag",
+        title: "Search modes (Aa)",
+        description:
+          "Case-insensitive substring by default, with case-sensitive, regex and fuzzy modes in the Aa popover. Invalid regexes show an inline error.",
+        icon: "case-sensitive",
+      },
+      {
+        title: "Date sort & filter",
+        description:
+          "Sort history by calendar date, or filter with start and end dates in YYYY-MM-DD format.",
+        icon: "calendar",
+      },
+      {
+        title: "Recency & frequency",
+        description:
+          "Each row shows when it was copied and how many times (×N copies), so recent, frequent clips stand out.",
+        icon: "clock",
+      },
+    ],
+  },
+  {
+    category: "Organize",
+    items: [
+      {
+        title: "Pinning",
+        description:
+          "Pin an item to keep it at the top of your history, whatever else you copy afterwards.",
+        icon: "pin",
+      },
+      {
+        title: "Pinned-only view",
+        description:
+          "One toggle in the toolbar filters the list down to pinned items only.",
+        icon: "pin-off",
       },
       {
         title: "Snippets",
-        description: "Create reusable text snippets for common phrases.",
-        icon: "file-text",
+        description:
+          "Reusable text templates with an editor, optional abbreviation trigger and category — plus variables like {{date}} and {{clipboard}}.",
+        icon: "notebook",
       },
       {
-        title: "Bulk Operations",
-        description: "Manage multiple clips at once with bulk actions.",
+        title: "History limit",
+        description:
+          "Unpinned history retention defaults to 1,000 items (Settings presets: 100 / 500 / 1000), applied at startup and live.",
         icon: "layers",
+      },
+    ],
+  },
+  {
+    category: "Actions",
+    items: [
+      {
+        title: "Copy & hide",
+        description:
+          "Enter or Ctrl+C copies the selected item; Ctrl+Enter copies it and hides the window.",
+        icon: "copy",
+      },
+      {
+        title: "Bulk operations",
+        description:
+          "Selection mode lets you select all, clear, and batch pin, unpin or delete items.",
+        icon: "bulk-check",
+      },
+      {
+        title: "Undo",
+        description:
+          "Deleted or cleared items can be restored from the status bar — within 30 seconds.",
+        icon: "undo",
+      },
+      {
+        title: "Export",
+        description:
+          "Export the selected item's text or image straight from the app.",
+        icon: "export",
       },
     ],
   },
@@ -90,24 +138,28 @@ export const features = [
     category: "Security",
     items: [
       {
-        title: "Encryption",
-        description: "Protect sensitive data with end-to-end encryption.",
+        title: "Encrypted history",
+        description:
+          "Clipboard history is encrypted at rest with AES-256-GCM, stored locally in ~/.fyclip (gzip-compressed before encryption).",
         icon: "lock",
       },
       {
-        title: "Backup & Restore",
-        description: "Automatically backup your clipboard data.",
+        title: "PBKDF2 key derivation",
+        description:
+          "Storage and backup keys are derived with PBKDF2 at 100,000 iterations.",
+        icon: "key",
+      },
+      {
+        title: "Password-protected backups",
+        description:
+          "Create encrypted backups of your history with per-backup salting, and restore them when needed.",
         icon: "hard-drive",
       },
       {
-        title: "Sensitive Detection",
-        description: "Automatically detect and protect sensitive information.",
+        title: "Verified updates",
+        description:
+          "Update downloads are verified with SHA-256 digests before anything is installed.",
         icon: "shield",
-      },
-      {
-        title: "Privacy Mode",
-        description: "Hide sensitive clips from the main view.",
-        icon: "eye-off",
       },
     ],
   },
@@ -115,49 +167,28 @@ export const features = [
     category: "System",
     items: [
       {
-        title: "AutoStart",
-        description: "Launch automatically when your system starts.",
-        icon: "power",
+        title: "Quick Panel",
+        description:
+          "Ctrl+Shift+V from any application, F1 while FyClip is focused, or Quick Paste from the tray.",
+        icon: "command",
       },
       {
-        title: "Pause/Resume",
-        description: "Temporarily pause clipboard monitoring when needed.",
+        title: "Pause capture",
+        description:
+          "Pause monitoring for a configurable duration (default 5 minutes); the status bar shows the remaining pause time.",
         icon: "pause",
       },
       {
-        title: "System Tray",
-        description: "Quick access from your system tray.",
-        icon: "minimize-2",
+        title: "Autostart & tray-only mode",
+        description:
+          "Start minimized or tray-only, with tray actions, recent items, and remembered window size and split.",
+        icon: "tray",
       },
       {
-        title: "Auto Update",
-        description: "Stay up-to-date with automatic updates.",
-        icon: "refresh-cw",
-      },
-    ],
-  },
-  {
-    category: "Performance",
-    items: [
-      {
-        title: "Debounced",
-        description: "Optimized clipboard monitoring with debouncing.",
-        icon: "zap",
-      },
-      {
-        title: "Async Operations",
-        description: "Non-blocking operations for smooth performance.",
-        icon: "loader",
-      },
-      {
-        title: "O(1) Lookups",
-        description: "Instant access to any clipboard item.",
-        icon: "hash",
-      },
-      {
-        title: "Low Memory",
-        description: "Minimal memory footprint for efficient operation.",
-        icon: "cpu",
+        title: "Settings & themes",
+        description:
+          "Light, Dark and System themes plus monitoring interval, pause duration, notifications and history limit — all saved to config.json and applied live.",
+        icon: "settings",
       },
     ],
   },
@@ -165,58 +196,77 @@ export const features = [
 
 export const faqs = [
   {
-    question: "How do I install FyClip?",
-    answer: "FyClip is available for Linux, Windows, and macOS. Download the appropriate installer from the Download section and follow the installation instructions for your platform.",
+    question: "How do I install FyClip on Linux?",
+    answer:
+      "Download a Linux package from GitHub Releases. For the Debian package: sudo dpkg -i fyclip_<version>_<arch>.deb. For the AppImage: chmod +x fyclip_<version>_<arch>.AppImage, then run it. On Linux you also need xclip (X11) or wl-clipboard (Wayland) installed.",
+  },
+  {
+    question: "How do I install FyClip on Windows or macOS?",
+    answer:
+      "Download the Windows installer or macOS package from the GitHub releases page and run it. To build macOS yourself, use fyne package --os darwin --release (see “Building from Source” in the app repository).",
   },
   {
     question: "Is FyClip free?",
-    answer: "Yes! FyClip is completely free and open-source. You can use it for personal and commercial purposes without any restrictions.",
+    answer:
+      "Yes. FyClip is free and open-source under the MIT Licence, and its source code is on GitHub.",
   },
   {
     question: "Which platforms are supported?",
-    answer: "FyClip supports Linux (Ubuntu, Fedora, Arch, etc.), Windows 10/11, and macOS 10.15+. We're working on adding support for more platforms.",
+    answer:
+      "Linux, Windows and macOS — it is a desktop app written in Go with Fyne. One caveat from the README: the global Ctrl+Shift+V Quick Panel hotkey may be unavailable on pure-Wayland sessions; F1 inside FyClip and the tray Quick Paste still work there.",
   },
   {
-    question: "Is my data secure?",
-    answer: "Absolutely! FyClip uses end-to-end encryption to protect your sensitive data. Your clipboard history is stored locally on your device and never sent to external servers.",
+    question: "Is my clipboard data secure?",
+    answer:
+      "Your history is stored locally (typically ~/.fyclip, or %USERPROFILE%\\.fyclip on Windows) and encrypted at rest with AES-256-GCM. Storage and backup keys use PBKDF2 with 100,000 iterations, and backups can be password-protected. Clipboard size limits and path validation guard the write paths.",
   },
   {
-    question: "Can I sync my clipboard across devices?",
-    answer: "Currently, FyClip stores data locally on each device. Cross-device sync is on our roadmap for future releases.",
+    question: "Does FyClip sync across devices?",
+    answer:
+      "No — there is no account or sync. History lives encrypted on each device. You can create a password-protected encrypted backup in FyClip and restore it on another machine.",
   },
   {
-    question: "How much system resources does FyClip use?",
-    answer: "FyClip is designed to be lightweight and efficient. It typically uses less than 50MB of RAM and minimal CPU resources.",
-  },
-  {
-    question: "Can I contribute to FyClip?",
-    answer: "Yes! FyClip is open-source and we welcome contributions. Visit our GitHub repository to report issues, suggest features, or submit pull requests.",
+    question: "How does FyClip stay lightweight?",
+    answer:
+      "Monitoring is event-driven where the platform supports it (Wayland wl-paste --watch, X11 XFixes, Windows WM_CLIPBOARDUPDATE, macOS pasteboard changeCount) with adaptive polling as a fallback. Saves are debounced (5s by default), duplicate detection uses hash maps, and image thumbnails are generated in the background so they never block capture or startup.",
   },
   {
     question: "How do I update FyClip?",
-    answer: "FyClip includes an auto-update feature that checks for new versions automatically. You can also manually check for updates in the settings.",
+    answer:
+      "Use Help → Check for Updates in the app, or run fyclip --check-update / fyclip --update. Updates come from GitHub releases and downloads are verified with SHA-256 digests. You can also pick the version and platform manually on the Download section above.",
+  },
+  {
+    question: "Can I contribute to FyClip?",
+    answer:
+      "Yes — issues and pull requests are welcome on GitHub (FyClip__Advanced-Clipboard-Manager). Building from source needs Go 1.26.1 and Fyne v2.8.5: clone the repo, go mod download, then make build. On Linux, install xclip (X11) or wl-clipboard (Wayland) first.",
   },
 ]
 
+/*
+ * Fallback catalogue used only if the GitHub Releases API is unreachable.
+ * Package names follow the patterns documented in the app README
+ * (fyclip_<version>_<arch>.deb / .AppImage / .tar.gz). No sizes are
+ * claimed here — they are fetched live from the latest release.
+ */
 export const downloads = [
   {
     platform: "Linux",
     icon: "linux",
     versions: [
       {
-        name: "Ubuntu/Debian",
-        file: "fyclip-linux-amd64.deb",
-        size: "45 MB",
-      },
-      {
-        name: "Fedora/RHEL",
-        file: "fyclip-linux-amd64.rpm",
-        size: "45 MB",
+        name: "Debian package",
+        file: "fyclip_<version>_<arch>.deb",
+        size: "",
       },
       {
         name: "AppImage",
-        file: "fyclip-linux-amd64.AppImage",
-        size: "48 MB",
+        file: "fyclip_<version>_<arch>.AppImage",
+        size: "",
+      },
+      {
+        name: "Tarball",
+        file: "fyclip_<version>_<arch>.tar.gz",
+        size: "",
       },
     ],
   },
@@ -225,14 +275,9 @@ export const downloads = [
     icon: "windows",
     versions: [
       {
-        name: "Windows 10/11",
-        file: "fyclip-windows-amd64.exe",
-        size: "52 MB",
-      },
-      {
-        name: "Portable",
-        file: "fyclip-windows-amd64-portable.zip",
-        size: "48 MB",
+        name: "Windows installer",
+        file: "fyclip_<version>_windows_x64_setup.exe",
+        size: "",
       },
     ],
   },
@@ -241,14 +286,9 @@ export const downloads = [
     icon: "apple",
     versions: [
       {
-        name: "Intel Macs",
-        file: "fyclip-macos-amd64.dmg",
-        size: "50 MB",
-      },
-      {
-        name: "Apple Silicon",
-        file: "fyclip-macos-arm64.dmg",
-        size: "48 MB",
+        name: "macOS package",
+        file: "See GitHub releases",
+        size: "",
       },
     ],
   },
