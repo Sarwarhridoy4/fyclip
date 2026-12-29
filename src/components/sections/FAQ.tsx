@@ -1,103 +1,121 @@
 "use client"
 
 import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { ChevronDown } from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
+import { ChevronDown, MessageCircleQuestion, ArrowUpRight } from "lucide-react"
 import { Container } from "@/components/ui/container"
-import { faqs } from "@/lib/constants"
+import { GithubIcon } from "@/components/ui/github-icon"
+import { faqs, siteConfig } from "@/lib/constants"
+import { cn } from "@/lib/utils"
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="py-20 lg:py-32 neo-bg">
+    <section id="faq" className="scroll-mt-20 py-20 lg:py-28">
       <Container>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold neo-text mb-4">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-lg neo-text-muted max-w-2xl mx-auto">
-            Got questions? We&apos;ve got answers. If you can&apos;t find what you&apos;re
-            looking for, feel free to reach out to us.
-          </p>
-        </motion.div>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
+          {/* Intro column */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="lg:sticky lg:top-24">
+              <p className="text-xs font-bold tracking-widest text-primary uppercase">
+                FAQ
+              </p>
+              <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+                Questions? <span className="text-gradient">Answered.</span>
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                Everything you need to know about installing, privacy and
+                getting the most out of FyClip.
+              </p>
 
-        <div className="max-w-3xl mx-auto space-y-4">
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="neo-card"
-            >
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="w-full flex items-center justify-between text-left"
-                aria-expanded={openIndex === index}
-              >
-                <h3 className="text-lg font-semibold neo-text pr-4">
-                  {faq.question}
-                </h3>
-                <motion.div
-                  animate={{ rotate: openIndex === index ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="shrink-0"
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-sm">
+                <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white shadow-md">
+                  <MessageCircleQuestion className="size-5.5" />
+                </span>
+                <h3 className="mt-4 font-bold tracking-tight">Still stuck?</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  Open an issue on GitHub — bug reports, questions and feature
+                  requests are all welcome.
+                </p>
+                <a
+                  href={`${siteConfig.links.github}/issues`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-semibold transition hover:bg-muted"
                 >
-                  <ChevronDown className="h-5 w-5 neo-text-muted" />
-                </motion.div>
-              </button>
+                  <GithubIcon className="size-4" />
+                  Ask on GitHub
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
 
-              <AnimatePresence>
-                {openIndex === index && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
+          {/* Accordion */}
+          <div className="space-y-3">
+            {faqs.map((faq, index) => {
+              const open = openIndex === index
+              return (
+                <motion.div
+                  key={faq.question}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                  className={cn(
+                    "overflow-hidden rounded-2xl border bg-card shadow-sm transition-colors",
+                    open ? "border-primary/40 ring-1 ring-primary/15" : "border-border"
+                  )}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(open ? null : index)}
+                    aria-expanded={open}
+                    aria-controls={`faq-panel-${index}`}
+                    id={`faq-button-${index}`}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left sm:px-6"
                   >
-                    <p className="mt-4 neo-text-muted leading-relaxed">
-                      {faq.answer}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Contact CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="mt-12 text-center"
-        >
-          <div className="neo-card inline-block">
-            <p className="neo-text-muted mb-2">Still have questions?</p>
-            <a
-              href="https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-(--neo-primary) hover:underline font-medium"
-            >
-              Open an issue on GitHub →
-            </a>
+                    <span className="font-semibold tracking-tight">{faq.question}</span>
+                    <span
+                      className={cn(
+                        "flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300",
+                        open
+                          ? "rotate-180 bg-primary text-primary-foreground"
+                          : "bg-muted text-muted-foreground"
+                      )}
+                    >
+                      <ChevronDown className="size-4" />
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        id={`faq-panel-${index}`}
+                        role="region"
+                        aria-labelledby={`faq-button-${index}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-5 pb-5 leading-relaxed text-muted-foreground sm:px-6">
+                          {faq.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              )
+            })}
           </div>
-        </motion.div>
+        </div>
       </Container>
     </section>
   )

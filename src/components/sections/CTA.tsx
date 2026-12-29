@@ -1,144 +1,138 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { Download, Star } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { motion, useInView } from "framer-motion"
+import { Download, Star, Sparkles, MonitorSmartphone } from "lucide-react"
 import { Container } from "@/components/ui/container"
+import { GithubIcon } from "@/components/ui/github-icon"
 import { getRepoInfo, getLatestRelease } from "@/lib/github"
+import { siteConfig } from "@/lib/constants"
 
-interface Stats {
-  stars: number
-  downloads: number
+function useCountUp(target: number, active: boolean, duration = 1200) {
+  const [value, setValue] = useState(0)
+  useEffect(() => {
+    if (!active || target <= 0) return
+    let raf = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / duration, 1)
+      setValue(Math.round(target * (1 - Math.pow(1 - p, 3))))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [active, target, duration])
+  return value
+}
+
+function formatNumber(num: number): string {
+  if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`
+  if (num >= 1_000) return `${(num / 1_000).toFixed(1).replace(/\.0$/, "")}K`
+  return num.toString()
 }
 
 export function CTA() {
-  const [stats, setStats] = useState<Stats>({ stars: 0, downloads: 0 })
-  const [isLoading, setIsLoading] = useState(true)
+  const [stars, setStars] = useState<number | null>(null)
+  const [downloads, setDownloads] = useState<number | null>(null)
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: "-80px" })
 
   useEffect(() => {
-    async function fetchStats() {
-      try {
-        const [repoInfo, release] = await Promise.all([
-          getRepoInfo(),
-          getLatestRelease()
-        ])
-
-        let totalDownloads = 0
-        if (release?.assets) {
-          totalDownloads = release.assets.reduce(
-            (sum, asset) => sum + (asset.download_count || 0),
-            0
+    let alive = true
+    Promise.all([getRepoInfo(), getLatestRelease()])
+      .then(([repo, release]) => {
+        if (!alive) return
+        if (repo) setStars(repo.stargazers_count)
+        if (release)
+          setDownloads(
+            release.assets.reduce((sum, a) => sum + (a.download_count || 0), 0)
           )
-        }
-
-        setStats({
-          stars: repoInfo?.stargazers_count || 0,
-          downloads: totalDownloads
-        })
-      } catch (error) {
-        console.error("Failed to fetch stats:", error)
-      } finally {
-        setIsLoading(false)
-      }
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
     }
-
-    fetchStats()
   }, [])
 
-  const formatNumber = (num: number): string => {
-    if (num >= 1000000) {
-      return (num / 1000000).toFixed(1) + "M"
-    }
-    if (num >= 1000) {
-      return (num / 1000).toFixed(1) + "K"
-    }
-    return num.toString()
-  }
+  const animatedStars = useCountUp(stars ?? 0, inView)
+  const animatedDownloads = useCountUp(downloads ?? 0, inView)
+
+  const stats = [
+    {
+      icon: Star,
+      value: stars === null ? "—" : formatNumber(animatedStars),
+      label: "GitHub stars",
+    },
+    {
+      icon: Download,
+      value: downloads === null ? "—" : formatNumber(animatedDownloads),
+      label: "Latest-release downloads",
+    },
+    { icon: Sparkles, value: "24+", label: "Features built in" },
+    { icon: MonitorSmartphone, value: "3", label: "Platforms supported" },
+  ]
 
   return (
-    <section className="py-20 lg:py-32 neo-bg">
+    <section className="py-20 lg:py-28">
       <Container>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          ref={ref}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="neo-raised rounded-3xl p-8 lg:p-16 text-center relative overflow-hidden"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55 }}
+          className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 px-6 py-14 text-center text-white shadow-2xl shadow-violet-600/30 sm:px-12 lg:px-16 lg:py-20"
         >
-          {/* Background decoration */}
-          <div className="absolute inset-0 -z-10 overflow-hidden rounded-3xl">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-(--neo-primary) opacity-10 rounded-full blur-3xl" />
+          {/* Decorations */}
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div className="bg-grid mask-fade-y absolute inset-0 opacity-20 [filter:invert(1)]" />
+            <div className="absolute -top-24 -left-24 size-72 rounded-full bg-white/15 blur-3xl" />
+            <div className="absolute -right-24 -bottom-24 size-72 rounded-full bg-cyan-300/25 blur-3xl" />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold neo-text mb-4">
-              Ready to Supercharge Your Clipboard?
+          <div className="relative mx-auto max-w-2xl">
+            <h2 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+              Ready to supercharge your clipboard?
             </h2>
-            <p className="text-lg neo-text-muted max-w-2xl mx-auto mb-8">
-              Join thousands of users who have already transformed their workflow
-              with FyClip. Download now and experience the difference.
+            <p className="mt-4 text-lg leading-relaxed text-white/80">
+              Join the power users who stopped losing copies. Download FyClip
+              today — free, open-source, and private by design.
             </p>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
-          >
-            <a
-              href="#download"
-              className="neo-btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold"
-            >
-              <Download className="h-5 w-5" />
-              Download Now
-            </a>
-            <a
-              href="https://github.com/Sarwarhridoy4/FyClip---Advanced-Clipboard-Manager"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neo-btn inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold"
-            >
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-              </svg>
-              Star on GitHub
-            </a>
-          </motion.div>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href="#download"
+                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-white px-7 text-base font-bold text-violet-700 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl sm:w-auto"
+              >
+                <Download className="size-5" />
+                Download now
+              </a>
+              <a
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-2xl border border-white/40 bg-white/10 px-7 text-base font-semibold backdrop-blur transition hover:bg-white/20 sm:w-auto"
+              >
+                <GithubIcon className="size-5" />
+                Star on GitHub
+              </a>
+            </div>
+          </div>
 
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-2 gap-8"
-          >
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <Star className="h-5 w-5 text-yellow-500" />
-                <span className="text-3xl font-bold neo-text">
-                  {isLoading ? "..." : formatNumber(stats.stars)}
-                </span>
+          <dl className="relative mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 lg:grid-cols-4">
+            {stats.map(({ icon: Icon, value, label }) => (
+              <div
+                key={label}
+                className="rounded-2xl bg-white/10 px-4 py-5 backdrop-blur-sm"
+              >
+                <dt className="flex items-center justify-center gap-1.5 text-xs font-medium text-white/75">
+                  <Icon className="size-3.5" />
+                  {label}
+                </dt>
+                <dd className="mt-1.5 text-3xl font-extrabold tabular-nums">{value}</dd>
               </div>
-              <p className="text-sm neo-text-muted">GitHub Stars</p>
-            </div>
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <Download className="h-5 w-5 text-(--neo-primary)" />
-                <span className="text-3xl font-bold neo-text">
-                  {isLoading ? "..." : formatNumber(stats.downloads)}
-                </span>
-              </div>
-              <p className="text-sm neo-text-muted">Downloads</p>
-            </div>
-          </motion.div>
+            ))}
+          </dl>
         </motion.div>
       </Container>
     </section>
